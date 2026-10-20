@@ -163,3 +163,45 @@ reducedMotion.addEventListener('change', () => {
 });
 
 document.querySelector('[data-result-task="1"]').classList.add('selected');
+
+// Keep each explanatory figure playing only while it is visible.
+for (const video of document.querySelectorAll('.explainer-video')) {
+  const figure = video.closest('figure');
+  const toggle = figure.querySelector('.animation-toggle');
+  const replay = figure.querySelector('.animation-replay');
+  let visible = false;
+  let userPaused = false;
+
+  function play() {
+    video.play().catch(() => { /* The play button remains available. */ });
+  }
+  function updatePlayback() {
+    if (visible && !document.hidden && !reducedMotion.matches && !userPaused) play();
+    else video.pause();
+  }
+  function updateButton() {
+    toggle.textContent = video.paused ? 'Play animation' : 'Pause animation';
+  }
+  toggle.addEventListener('click', () => {
+    userPaused = !video.paused;
+    if (userPaused) video.pause();
+    else play();
+  });
+  replay.addEventListener('click', () => {
+    video.currentTime = 0;
+    userPaused = false;
+    play();
+  });
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.25;
+    updatePlayback();
+  }, { threshold: [0, 0.25] });
+  observer.observe(video);
+  reducedMotion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  video.controls = false;
+  toggle.hidden = false;
+  replay.hidden = false;
+}

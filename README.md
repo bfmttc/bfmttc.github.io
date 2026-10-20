@@ -23,8 +23,8 @@ Paper、arXiv 和 Code 的地址集中写在 `index.html` 的资源链接区，�
 | 网页内容 | 本地来源 |
 | --- | --- |
 | 研究说明与跟踪、计算指标 | `Overleaf-BFM-TTS-arxiv/sections/abstract.tex`、`sections/experiments.tex`、`sections/method.tex` |
-| 指令与实际执行差距的说明及对比图 | `Overleaf-BFM-TTS-arxiv/sections/introduction.tex`、`sections/method.tex`、`figures/figure1_command_execution_evidence.pdf` |
-| 方法图 | `Overleaf-BFM-TTS-arxiv/figures/bfm-test-time-command-optimization.pdf` |
+| 指令与实际执行差距的说明及动画 | 论文 introduction/method；完整项目视频第 5–16 秒 |
+| 方法动画 | 完整项目视频第 16–34.5 秒 |
 | 实机跟踪图 | `Overleaf-BFM-TTS-arxiv/figures/real_tracking_qualitative_no_legend.pdf` |
 | 计算策略图 | `Overleaf-BFM-TTS-arxiv/figures/compute_strategy.pdf` |
 | 实机成功率 | `Overleaf-BFM-TTS-arxiv/tables/downstream_real.tex` |
@@ -42,3 +42,15 @@ Paper、arXiv 和 Code 的地址集中写在 `index.html` 的资源链接区，�
 完整项目视频放在作者、机构和资源链接之后。网页采用视频中的深灰蓝和铜棕色，数据表与视频章节默认收起。完整视频封面取自第 35.5 秒的跟踪演示。
 
 页面参考了 [BeyondMimic](https://beyondmimic.github.io/)、[LucidSim](https://lucidsim.github.io/)、[OmniH2O](https://omni.human2humanoid.com/)、[HumanPlus](https://humanoid-ai.github.io/)、[Human2Humanoid](https://human2humanoid.com/)、[TWIST2](https://yanjieze.com/projects/TWIST2/)、[Diffusion Policy](https://diffusion-policy.cs.columbia.edu/) 和 [Robot Parkour Learning](https://robot-parkour.github.io/) 的标题、作者、视频展示和方法图布局。页面实现为本仓库独立编写，研究图像和演示均取自本项目。
+
+## 方法区循环动画
+
+Command–Execution Gap 和 TTCO 方法区使用完整视频中第 5–16 秒、16–34.5 秒的内容。片段去掉音轨，裁去重复标题与底部旁白字幕条，保留图内标签及原播放速度；开头停留 0.4 秒、末尾停留 1 秒后循环。封面取自对应片段。
+
+使用 FFmpeg 重新生成视频与封面：
+
+```bash
+bash scripts/prepare-explainer-clips.sh
+```
+
+动画进入视口后静音播放，离开视口或切换标签页时暂停。用户可以暂停、重播或打开原尺寸；启用减少动态效果时默认显示封面，由用户主动播放。完整讲解视频保持原样。

@@ -34,14 +34,14 @@
       <section aria-labelledby="paper-title" class="hero container">
         <h1 id="paper-title"><span>Test-Time Compute</span> for Humanoid<br class="desktop-break"/> Behavior Foundation Models</h1>
         <div aria-label="Authors" class="authors">
-          <span>Weiji Xie<sup>1,2,†</sup></span>
-          <span>Junsong Wu<sup>1,2,†</sup></span>
+          <span><a href="https://shi-soul.github.io/" rel="noopener" target="_blank">Weiji Xie</a><sup>1,2,†</sup></span>
+          <span><a href="https://jason-wjs.github.io/" rel="noopener" target="_blank">Junsong Wu</a><sup>1,2,†</sup></span>
           <span>Zibo Zhou<sup>1,2</sup></span>
           <span>Yueru Chen<sup>1,2</sup></span>
           <span>Xingyi Wang<sup>1,3</sup></span>
           <span>Zhenhua Xiong<sup>2</sup></span>
-          <span>Weinan Zhang<sup>2</sup></span>
-          <span>Chenjia Bai<sup>1,4,*</sup></span>
+          <span><a href="https://wnzhang.net/" rel="noopener" target="_blank">Weinan Zhang</a><sup>2</sup></span>
+          <span><a href="https://baichenjia.cn/" rel="noopener" target="_blank">Chenjia Bai</a><sup>1,4,*</sup></span>
         </div>
         <div aria-label="Affiliations" class="affiliations">
           <span><sup>1</sup>Institute of Artificial Intelligence (TeleAI), China Telecom</span>
@@ -85,8 +85,13 @@
           <h2 id="gap-title">The Command–Execution Gap</h2>
           <p class="section-lead">Humanoid behavior foundation models (BFMs) can execute diverse motions, but loco-manipulation—walking and manipulating objects—demands high whole-body positional accuracy. Current BFMs show systematic deviations between desired and executed motions: the body drifts from its intended global position, or hands and feet miss intended contacts. This is the command–execution gap.</p>
           <figure class="gap-figure">
-            <a aria-label="Open the command-execution comparison at full size" href="assets/images/command-execution-gap.webp" rel="noopener" target="_blank"><img alt="The same reference motion is sent to a fixed behavior foundation model and robot dynamics. Using the reference as the command leaves errors in left sidestep and backward walking. Adjusted commands produce execution closer to the same reference." height="728" loading="lazy" src="assets/images/command-execution-gap.webp" width="1800"/></a>
-            <figcaption>Blue: reference · Orange: command · Gray: execution. Command changes are exaggerated for illustration.</figcaption>
+            <video aria-label="The reference is used as the command, but the robot execution drifts away from it" class="explainer-video" controls id="gap-animation" loop muted playsinline poster="assets/images/command-execution-gap-loop.webp" preload="none" width="1232" height="568"><source src="assets/videos/command-execution-gap-loop.mp4" type="video/mp4"/>Your browser cannot play this video. <a href="assets/videos/command-execution-gap-loop.mp4">Open the animation.</a></video>
+            <div class="animation-controls">
+              <button aria-controls="gap-animation" class="animation-toggle" hidden type="button">Play animation</button>
+              <button aria-controls="gap-animation" class="animation-replay" hidden type="button">Replay</button>
+              <a href="assets/videos/command-execution-gap-loop.mp4" rel="noopener" target="_blank">Full size ↗</a>
+            </div>
+            <figcaption>Blue: reference · Orange: command · Gray: execution.</figcaption>
           </figure>
           <p class="gap-insight">The desired motion need not be supplied directly as the command. Adapting the input to the specific BFM can bring execution closer to the same desired motion.</p>
         </section>
@@ -97,7 +102,12 @@
             <h2 id="method-title">Test-Time Command Optimization</h2>
             <p class="section-lead">We introduce Test-Time Command Optimization (TTCO) to improve motion-tracking fidelity in existing humanoid BFMs without further training. TTCO adapts the input command to the specific BFM through sampling-based optimization in closed-loop simulations of the BFM and robot dynamics.</p>
             <figure class="method-figure">
-              <a aria-label="Open figure at full size" href="assets/images/method.webp" rel="noopener" target="_blank"><img alt="TTCO samples candidate commands, evaluates parallel rollouts through a frozen BFM and physics simulator, updates the proposal from costs, and executes the best command segment before replanning." height="687" loading="lazy" src="assets/images/method.webp" width="1584"/></a>
+              <video aria-label="TTCO samples commands, simulates parallel rollouts, refines the proposal, and executes a segment before replanning" class="explainer-video" controls id="method-animation" loop muted playsinline poster="assets/images/command-optimization-loop.webp" preload="none" width="1232" height="568"><source src="assets/videos/command-optimization-loop.mp4" type="video/mp4"/>Your browser cannot play this video. <a href="assets/videos/command-optimization-loop.mp4">Open the animation.</a></video>
+              <div class="animation-controls">
+                <button aria-controls="method-animation" class="animation-toggle" hidden type="button">Play animation</button>
+                <button aria-controls="method-animation" class="animation-replay" hidden type="button">Replay</button>
+                <a href="assets/videos/command-optimization-loop.mp4" rel="noopener" target="_blank">Full size ↗</a>
+              </div>
             </figure>
             <ol class="method-steps">
               <li><span aria-hidden="true">1</span>Sample commands</li>
