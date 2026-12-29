@@ -205,3 +205,44 @@ for (const video of document.querySelectorAll('.explainer-video')) {
   toggle.hidden = false;
   replay.hidden = false;
 }
+
+const copyBibtexButton = document.getElementById('copy-bibtex');
+const bibtexCode = document.getElementById('bibtex-code');
+const bibtexAnnouncement = document.getElementById('bibtex-announcement');
+if (copyBibtexButton && bibtexCode) {
+  let resetTimer;
+  copyBibtexButton.hidden = false;
+  copyBibtexButton.addEventListener('click', async () => {
+    const text = bibtexCode.textContent;
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch { /* Fall back to execCommand below. */ }
+    }
+    if (!copied) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      textarea.remove();
+    }
+    clearTimeout(resetTimer);
+    if (copied) {
+      copyBibtexButton.textContent = 'Copied';
+      copyBibtexButton.dataset.copied = 'true';
+      if (bibtexAnnouncement) bibtexAnnouncement.textContent = 'BibTeX copied to clipboard.';
+      resetTimer = setTimeout(() => {
+        copyBibtexButton.textContent = 'Copy BibTeX';
+        delete copyBibtexButton.dataset.copied;
+      }, 2000);
+    } else if (bibtexAnnouncement) {
+      bibtexAnnouncement.textContent = 'Copy failed. Select the BibTeX entry manually.';
+    }
+  });
+}
